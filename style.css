@@ -431,3 +431,161 @@ canvas {
         font-size: 8px;
     }
 }
+
+/* Deixa o jogo adaptável a diferentes telas */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 8px;
+    }
+
+    .game-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .hud {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .game-container {
+        padding: 4px;
+    }
+
+    canvas {
+        width: 100%;
+    }
+
+    .game-header {
+        font-size: 13px;
+    }
+
+    .mobile-controls {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 12px;
+    }
+
+    .mobile-controls button {
+        width: 65px;
+        height: 65px;
+        font-size: 25px;
+        border-radius: 50%;
+        touch-action: none;
+    }
+}
+
+/* Deixa o jogo adaptável a diferentes telas */
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 15px;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 960px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+    .game-container {
+        padding: 8px;
+    }
+
+    .game-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .hud {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .game-container {
+        padding: 4px;
+    }
+
+    canvas {
+        width: 100%;
+    }
+
+    .game-header {
+        font-size: 13px;
+    }
+
+    .mobile-controls {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        padding: 12px;
+    }
+
+    .mobile-controls button {
+        width: 65px;
+        height: 65px;
+        font-size: 25px;
+        border-radius: 50%;
+        touch-action: none;
+    }
+}
