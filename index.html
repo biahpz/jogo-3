@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183d2b">
+
+    <title>A Grande Fuga do Esquilo</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-wrapper">
+
+        <header class="top-header">
+            <div class="brand">
+                <span class="brand-icon">🐿️</span>
+                <div>
+                    <h1>A GRANDE FUGA</h1>
+                    <p>Uma aventura na floresta</p>
+                </div>
+            </div>
+
+            <div class="level-label">
+                <span>🌲</span> FLORESTA ENCANTADA
+            </div>
+        </header>
+
+        <section class="game-card">
+
+            <!-- PAINEL DE INFORMAÇÕES -->
+            <div class="game-hud">
+
+                <div class="hud-item health-box">
+                    <span class="hud-label">VIDAS</span>
+                    <div id="hearts" class="hearts">
+                        ❤️ ❤️ ❤️
+                    </div>
+                </div>
+
+                <div class="hud-item">
+                    <span class="hud-label">PONTUAÇÃO</span>
+                    <strong id="score">000000</strong>
+                </div>
+
+                <div class="hud-item">
+                    <span class="hud-label">NOZES</span>
+                    <strong>🌰 <span id="acorns">0</span></strong>
+                </div>
+
+                <div class="hud-item bag-box">
+                    <span class="hud-label">MOCHILA</span>
+                    <strong>🎒 <span id="bag">0</span>/20</strong>
+                </div>
+
+                <button id="pauseBtn" class="pause-btn" aria-label="Pausar">
+                    Ⅱ
+                </button>
+
+            </div>
+
+            <!-- ÁREA DO JOGO -->
+            <div class="canvas-container">
+
+                <canvas id="gameCanvas" width="960" height="540">
+                    Seu navegador não suporta Canvas.
+                </canvas>
+
+                <!-- TELA INICIAL -->
+                <div id="startScreen" class="overlay">
+                    <div class="overlay-box">
+                        <div class="big-icon">🐿️</div>
+                        <span class="eyebrow">UMA AVENTURA SELVAGEM</span>
+                        <h2>A Grande Fuga<br>do Esquilo!</h2>
+                        <p>
+                            Corra pela floresta, colete nozes e fuja
+                            da raposa antes que ela alcance você!
+                        </p>
+
+                        <button id="startBtn" class="main-btn">
+                            COMEÇAR A AVENTURA →
+                        </button>
+
+                        <div class="mini-tips">
+                            <span>🌰 Colete nozes</span>
+                            <span>🦊 Fuja da raposa</span>
+                            <span>❤️ Proteja suas vidas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PAUSA -->
+                <div id="pauseScreen" class="overlay hidden">
+                    <div class="overlay-box small-box">
+                        <div class="big-icon">🌳</div>
+                        <h2>Hora de descansar!</h2>
+                        <p>A floresta espera por você.</p>
+                        <button id="resumeBtn" class="main-btn">
+                            CONTINUAR JOGO
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GAME OVER -->
+                <div id="gameOverScreen" class="overlay hidden">
+                    <div class="overlay-box">
+                        <div class="big-icon">🦊</div>
+                        <span class="eyebrow">FIM DA AVENTURA</span>
+                        <h2>Ah não! Você foi alcançado!</h2>
+                        <p>Mas toda aventura merece uma nova chance.</p>
+
+                        <div class="final-score">
+                            <span>SUA PONTUAÇÃO</span>
+                            <strong id="finalScore">0</strong>
+                            <span>🌰 Nozes: <b id="finalAcorns">0</b></span>
+                        </div>
+
+                        <button id="restartBtn" class="main-btn">
+                            TENTAR NOVAMENTE ↻
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VITÓRIA -->
+                <div id="victoryScreen" class="overlay hidden">
+                    <div class="overlay-box">
+                        <div class="big-icon">🏆</div>
+                        <span class="eyebrow">MISSÃO CUMPRIDA</span>
+                        <h2>Você conseguiu!</h2>
+                        <p>O esquilo chegou ao esconderijo secreto!</p>
+                        <div class="final-score">
+                            <strong id="victoryScore">0</strong>
+                            <span>PONTOS CONQUISTADOS</span>
+                        </div>
+                        <button id="victoryRestartBtn" class="main-btn">
+                            JOGAR NOVAMENTE
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CONTROLES -->
+            <div class="game-footer">
+
+                <div class="instructions">
+                    <div>
+                        <span class="key">←</span>
+                        <span class="key">→</span>
+                        <small>MOVER</small>
+                    </div>
+
+                    <div>
+                        <span class="key">ESPAÇO</span>
+                        <small>PULAR</small>
+                    </div>
+
+                    <div>
+                        <span class="key">P</span>
+                        <small>PAUSAR</small>
+                    </div>
+                </div>
+
+                <div class="mobile-controls">
+                    <button id="leftBtn" aria-label="Esquerda">◀</button>
+                    <button id="jumpBtn" aria-label="Pular">⬆</button>
+                    <button id="rightBtn" aria-label="Direita">▶</button>
+                </div>
+
+                <div class="game-tip">
+                    🌿 Explore, pule e sobreviva!
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            <span>🌲 FEITO PARA AVENTUREIROS 🌲</span>
+            <span>Versão 2.0</span>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
